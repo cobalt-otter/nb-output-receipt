@@ -1,0 +1,1 @@
+# nb-output-receipt
