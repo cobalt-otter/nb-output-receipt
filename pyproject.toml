@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nb-output-receipt"
+version = "0.2.0"
+description = "Check selected saved notebook outputs against a local nbconvert Lab HTML report."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "nbformat>=5.10,<6",
+    "tinycss2>=1.4,<2",
+]
+
+[project.optional-dependencies]
+test = ["beautifulsoup4>=4.12,<5", "nbconvert>=7.17,<8"]
+
+[project.scripts]
+nb-output-receipt = "nb_output_receipt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

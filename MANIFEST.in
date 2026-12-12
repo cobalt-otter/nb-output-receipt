@@ -1,0 +1,3 @@
+include README.zh-CN.md PRIOR_ART.md VERIFICATION.md
+recursive-include examples *.ipynb *.html
+recursive-include tests *.py
