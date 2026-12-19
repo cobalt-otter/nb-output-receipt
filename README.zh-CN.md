@@ -51,7 +51,7 @@ nb-output-receipt examples/shop.ipynb examples/match.html --tag internal --json
 
 - `missing_cell` 表示找不到对应锚点，`missing_output` 表示相应位置缺少输出。可检查导出过滤规则。
 - `different` 表示对应位置内容不同。只有在两边可比较的输出中各自仅出现一次时，才会用 `same_digest_at` 提供相同摘要的位置。该搜索包括未选中的单元。应回看两处内容再判断原因。
-- `hidden_hint` 表示发现明确隐藏标记。检查输出、其子元素和祖先上的 `hidden`、`lm-Widget lm-mod-hidden` 组合及常见内联隐藏样式。`aria_hidden` 单列，表示辅助技术可能读不到内容。
+- `hidden_hint` 表示发现明确隐藏标记。检查输出、其子元素和祖先上的 `hidden`、`lm-Widget lm-mod-hidden` 组合及常见内联隐藏样式。例如模板生成 `display:none; display:` 时，末尾的空值不会清除隐藏提示。若后面写了同等优先级的 `display:block`，则不再提示。`aria_hidden` 单列，表示辅助技术可能读不到内容。
 - `--json` 提供两个文件和各输出的完整 SHA-256、单元位置与问题列表。终端显示短摘要。结果不回显输出原文，但单元 ID 和容易猜测的数值摘要仍可能泄露信息，请谨慎分享。
 
 ## 核验边界

@@ -23,6 +23,10 @@ def _inline_markers(style: str):
     for declaration in tinycss2.parse_blocks_contents(style, skip_comments=True):
         if declaration.type != "declaration":
             continue
+        # An empty template value cannot override an earlier declaration.
+        # tinycss2 already separates !important and skips comments.
+        if not any(token.type != "whitespace" for token in declaration.value):
+            continue
         name = declaration.lower_name
         if name in winners and winners[name].important and not declaration.important:
             continue
@@ -37,7 +41,7 @@ def _inline_markers(style: str):
             ("visibility", "collapse"), ("content-visibility", "hidden"),
         }:
             yield f"{name}={token.lower_value}"
-        if name == "opacity" and token.type in ("number", "percentage") and token.value == 0:
+        if name == "opacity" and token.type in ("number", "percentage") and token.value <= 0:
             yield "opacity=0"
 
 

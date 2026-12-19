@@ -32,6 +32,38 @@ class ComparisonTests(unittest.TestCase):
     def slot(self, key="north"):
         return self.first(key)["outputs"][0]
 
+    def test_negative_inline_opacity_is_clamped_to_zero(self):
+        for value in ("-0.1", "-5%"):
+            with self.subTest(value=value):
+                self.north.pre["style"] = f"opacity: {value}"
+                self.assertIn("hidden_hint", self.slot()["issues"])
+                self.assertEqual(self.slot()["markers"], ["opacity=0"])
+        self.north.pre["style"] = "opacity: -1; opacity: 1%"
+        self.assertEqual(self.first()["status"], "ok")
+
+    def test_empty_inline_values_do_not_clear_hiding_hints(self):
+        for style, marker in (
+            ("display:none; display: ", "display=none"),
+            ("display:none; display: /**/ !important", "display=none"),
+            ("display: !important; display:none", "display=none"),
+            ("visibility:hidden; visibility: /**/", "visibility=hidden"),
+            ("content-visibility:hidden; content-visibility:", "content-visibility=hidden"),
+            ("opacity:0%; opacity:;", "opacity=0"),
+        ):
+            with self.subTest(style=style):
+                self.area["style"] = style
+                slot = self.slot()
+                self.assertEqual(slot["issues"], ["hidden_hint"])
+                self.assertEqual(slot["markers"], [marker])
+
+    def test_nonempty_inline_overrides_still_apply(self):
+        for style in ("display: ", "display:none; display: inline flex",
+                      "display:none !important; display:block !important",
+                      "opacity:0; opacity: !important; opacity:1"):
+            with self.subTest(style=style):
+                self.north.pre["style"] = style
+                self.assertEqual(self.first()["status"], "ok")
+
     def test_reordering_cells_and_renumbering_do_not_change_results(self):
         self.page.main.append(self.north.extract())
         self.nb["cells"][1]["execution_count"] = 901
