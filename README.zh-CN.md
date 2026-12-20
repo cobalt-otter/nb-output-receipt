@@ -1,6 +1,6 @@
 # nb-output-receipt
 
-[English](README.md) · [同类项目和选型](PRIOR_ART.md) · [MIT 许可证](LICENSE)
+[English](README.md) · [同类项目和选型](PRIOR_ART.md) · [MITNC-1.0 许可证](LICENSE)
 
 交付报告后，想知道某个数值或图表是否与 Notebook 中保存的结果一致，可以直接比对本地的 `.ipynb` 和**当时实际交付的 HTML 文件**。请先保留交付件，再考虑重新导出。只支持 nbconvert 的 **Lab HTML**。
 

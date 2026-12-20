@@ -1,6 +1,6 @@
 # nb-output-receipt
 
-[中文快速开始](README.zh-CN.md) · [Prior work and format choice](PRIOR_ART.md) · [MIT](LICENSE)
+[中文快速开始](README.zh-CN.md) · [Prior work and format choice](PRIOR_ART.md) · [MITNC-1.0](LICENSE)
 
 Check selected saved outputs in a local `.ipynb` against **the HTML file that was delivered**. Useful when a number changed after export, an export filter dropped a result, or a chart landed under another cell. Only nbconvert **Lab HTML** is supported.
 
@@ -87,3 +87,5 @@ python -m unittest discover -s tests -v
 ```
 
 The suite invokes `nb-output-receipt` from temporary directories and runs `jupyter-nbconvert` on synthetic saved outputs with execution explicitly disabled. The checker does not require nbconvert at runtime. See [verification scope](VERIFICATION.md).
+
+本分支中本项目有权授权的原创材料使用 [MITNC-1.0](LICENSE)。已发布的旧版、第三方组件和单独标注许可的快照，均保留各自的原许可。
